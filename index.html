@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejemplo de Slider con Glide.js</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@glidejs/glide@3.4.1/dist/css/glide.core.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@glidejs/glide@3.4.1/dist/css/glide.theme.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+      <link rel="stylesheet" href="style.css">
+
+    <style>
+        .slide {
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2em;
+            color: white;
+            border-radius: 8px;
+            margin: 5px; /* Pequeño margen para ver la separación */
+        }
+        /* Estilos específicos para las diapositivas de ejemplo */
+        .slide-1 { background-color: #3498db; }
+        .slide-2 { background-color: #e74c3c; }
+        .slide-3 { background-color: #2ecc71; }
+        .slide-4 { background-color: #f39c12; }
+
+        /*estilos para las imagenes del carrusel*/
+        .slide img{
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .slide-1 img{
+            padding-top: 100px;
+        }
+
+
+        .glide__arrow{
+            border: 3px solid white
+            color: white;
+            font-size: 2rem;
+            padding:2px;
+        }
+
+
+    </style>
+</head>
+<body>
+
+    <div class="glide">
+        <div class="glide__track" data-glide-el="track">
+            <ul class="glide__slides">
+                <li class="glide__slide">
+                    <div class="slide slide-1"><img src="img/1.jpg" alt=""></div>
+                </li>
+                <li class="glide__slide">
+                    <div class="slide slide-2"><img src="img/2.jpg" alt=""></div>
+                </li>
+                <li class="glide__slide">
+                    <div class="slide slide-3"><img src="img/3.jpg" alt=""></div>
+                </li>
+                <li class="glide__slide">
+                    <div class="slide slide-4"><img src="img/4.jpg" alt=""></div>
+                </li>
+            </ul>
+        </div>
+
+        <div class="glide__arrows" data-glide-el="controls">
+            <button class="glide__arrow glide__arrow--left" data-glide-dir="<">Anterior</button>
+            <button class="glide__arrow glide__arrow--right" data-glide-dir=">">Siguiente</button>
+        </div>
+
+        <!--<div class="glide__bullets" data-glide-el="controls">
+            <button class="glide__bullet" data-glide-dir="=0"></button>
+            <button class="glide__bullet" data-glide-dir="=1"></button>
+            <button class="glide__bullet" data-glide-dir="=2"></button>
+            <button class="glide__bullet" data-glide-dir="=3"></button>
+        </div> -->
+
+        
+    </div>
+<h1>Comer sin gluten en Barcelona ya no es un desafío, sino una oportunidad, ya que cada vez es más fácil encontrar opciones seguras y deliciosas para celíacos, tanto en restaurantes especializados como en locales con oferta sin gluten certificada. La oferta gastronómica es cada vez más amplia, abarcando desde desayunos hasta paellas y tapas, y muchos lugares garantizan la ausencia de gluten y la seguridad contra la contaminación cruzada. 
+</h1>
+    <script src="https://cdn.jsdelivr.net/npm/@glidejs/glide@3.4.1/dist/glide.min.js"></script>
+
+    <script>
+        // Seleccionamos el contenedor principal con la clase 'glide'
+        new Glide('.glide', {
+            // Opciones de configuración (aquí solo usamos unas pocas)
+            type: 'carousel', // 'carousel' permite desplazamiento infinito
+            perView: 1,      // Muestra 1 diapositiva a la vez
+            autoplay: 3000   // Hace que avance automáticamente cada 3 segundos
+        }).mount(); // Iniciamos el slider
+    </script>
+
+</body>
+</html>
